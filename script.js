@@ -1,17 +1,28 @@
-const targets = document.querySelectorAll(".block, .event, .upgrade, .faction-card, .dept-card, .raid-phase");
+const targets = document.querySelectorAll(
+  ".event, .upgrade, .faction-card, .dept-card, .raid-phase"
+);
 
 targets.forEach((el) => el.classList.add("reveal"));
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
-);
+const show = (el) => el.classList.add("is-visible");
 
-targets.forEach((el) => observer.observe(el));
+if (!("IntersectionObserver" in window)) {
+  targets.forEach(show);
+} else {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          show(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    // threshold 0: fire as soon as 1px is visible.
+    // Large sections used to stay opacity:0 forever when
+    // viewport/height never reached the old 0.12 threshold.
+    { threshold: 0, rootMargin: "0px 0px -10% 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}

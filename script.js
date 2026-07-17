@@ -1,4 +1,4 @@
-const targets = document.querySelectorAll(".block, .event, .upgrade, .faction-card, .dept-card");
+const targets = document.querySelectorAll(".block, .event, .upgrade, .faction-card, .dept-card, .raid-phase");
 
 targets.forEach((el) => el.classList.add("reveal"));
 
